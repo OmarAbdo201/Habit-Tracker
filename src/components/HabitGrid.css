@@ -84,3 +84,36 @@
     transform: scale(1);
   }
 }
+
+@media (max-width: 700px) {
+  .habit-table {
+    width: max-content;
+    table-layout: auto;
+    font-size: 12px;
+  }
+
+  .habit-table th.day-head,
+  .habit-table td {
+    min-width: 36px;
+  }
+
+  .habit-table .habit-name {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 110px;
+    min-width: 110px;
+    max-width: 110px;
+    background: var(--modal);
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .habit-table .today {
+    background: var(--primary-soft);
+  }
+
+  .cell-btn {
+    width: 30px;
+    max-width: none;
+  }
+}

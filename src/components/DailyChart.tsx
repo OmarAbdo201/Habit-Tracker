@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   AreaChart,
   Area,
@@ -15,8 +16,27 @@ type DailyChartProps = {
   maxValue: number;
 };
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700);
+
+  useEffect(function () {
+    function handleResize() {
+      setIsMobile(window.innerWidth <= 700);
+    }
+
+    window.addEventListener("resize", handleResize);
+
+    return function () {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  return isMobile;
+}
+
 export function DailyChart(props: DailyChartProps) {
   const { data, maxValue } = props;
+  const isMobile = useIsMobile();
 
   return (
     <div className="chart-box">
@@ -42,7 +62,7 @@ export function DailyChart(props: DailyChartProps) {
             dataKey="day"
             tickLine={false}
             axisLine={false}
-            interval={0}
+            interval={isMobile ? 4 : 0}
             tick={{ fontSize: 11, fill: "var(--axis)" }}
           />
 

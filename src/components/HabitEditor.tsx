@@ -1,106 +1,85 @@
-import { useState } from "react";
-import { X, Plus, Trash2 } from "lucide-react";
-import type { Habit } from "../types";
-import "./HabitEditor.css";
+import { useEffect, useRef } from "react";
+import type { Habit, Completions } from "../types";
+import { toKey } from "../dates";
+import "./HabitGrid.css";
 
-type HabitEditorProps = {
+type HabitGridProps = {
   habits: Habit[];
-  onChange: (habits: Habit[]) => void;
-  onClose: () => void;
+  days: string[];
+  completions: Completions;
+  onToggle: (dayKey: string, habitId: string) => void;
 };
 
-export function HabitEditor(props: HabitEditorProps) {
-  const { habits, onChange, onClose } = props;
-  const [newName, setNewName] = useState("");
+export function HabitGrid(props: HabitGridProps) {
+  const { habits, days, completions, onToggle } = props;
 
-  function handleRename(id: string, name: string) {
-    const updated = habits.map(function (habit) {
-      if (habit.id === id) {
-        return { ...habit, name: name };
+  const todayKey = toKey(new Date());
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const todayRef = useRef<HTMLTableCellElement>(null);
+
+  useEffect(
+    function () {
+      const wrapper = wrapperRef.current;
+      const todayCell = todayRef.current;
+
+      if (wrapper && todayCell && wrapper.scrollWidth > wrapper.clientWidth) {
+        wrapper.scrollLeft =
+          todayCell.offsetLeft - wrapper.clientWidth / 2 + todayCell.offsetWidth / 2;
       }
-      return habit;
-    });
-    onChange(updated);
-  }
-
-  function handleDelete(id: string) {
-    const updated = habits.filter(function (habit) {
-      return habit.id !== id;
-    });
-    onChange(updated);
-  }
-
-  function handleAdd() {
-    const name = newName.trim();
-    if (name === "") {
-      return;
-    }
-
-    const newHabit: Habit = { id: "h" + Date.now(), name: name };
-    onChange(habits.concat(newHabit));
-    setNewName("");
-  }
+    },
+    [days]
+  );
 
   return (
-    <div className="editor-overlay" onClick={onClose}>
-      <div
-        className="editor-box"
-        onClick={function (e) {
-          e.stopPropagation();
-        }}
-      >
-        <div className="editor-head">
-          <h2 className="editor-title">Edit habits</h2>
-          <button className="editor-close" onClick={onClose} aria-label="Close">
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="editor-list">
+    <div className="grid-wrapper" ref={wrapperRef}>
+      <table className="habit-table">
+        <thead>
+          <tr>
+            <th className="habit-name">Habit</th>
+            {days.map(function (day) {
+              const isToday = day === todayKey;
+              const cls = isToday ? "day-head today" : "day-head";
+              return (
+                <th
+                  key={day}
+                  className={cls}
+                  ref={isToday ? todayRef : undefined}
+                >
+                  {day.slice(8)}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
           {habits.map(function (habit) {
             return (
-              <div className="editor-row" key={habit.id}>
-                <input
-                  className="editor-input"
-                  value={habit.name}
-                  onChange={function (e) {
-                    handleRename(habit.id, e.target.value);
-                  }}
-                />
-                <button
-                  className="editor-delete"
-                  onClick={function () {
-                    handleDelete(habit.id);
-                  }}
-                  aria-label={"Delete " + habit.name}
-                >
-                  <Trash2 size={16} />
-                </button>
-              </div>
+              <tr key={habit.id}>
+                <th className="habit-name">{habit.name}</th>
+                {days.map(function (day) {
+                  const doneList = completions[day] || [];
+                  const isDone = doneList.includes(habit.id);
+                  const tdClass = day === todayKey ? "today" : "";
+                  const btnClass = isDone ? "cell-btn done" : "cell-btn";
+
+                  return (
+                    <td key={day} className={tdClass}>
+                      <button
+                        className={btnClass}
+                        onClick={function () {
+                          onToggle(day, habit.id);
+                        }}
+                      >
+                        {isDone ? "X" : "•"}
+                      </button>
+                    </td>
+                  );
+                })}
+              </tr>
             );
           })}
-        </div>
-
-        <div className="editor-row">
-          <input
-            className="editor-input"
-            placeholder="New habit..."
-            value={newName}
-            onChange={function (e) {
-              setNewName(e.target.value);
-            }}
-            onKeyDown={function (e) {
-              if (e.key === "Enter") {
-                handleAdd();
-              }
-            }}
-          />
-          <button className="editor-add" onClick={handleAdd}>
-            <Plus size={16} />
-            Add
-          </button>
-        </div>
-      </div>
+        </tbody>
+      </table>
     </div>
   );
 }
