@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { Habit, Completions } from "../types";
 import { toKey } from "../dates";
 import "./HabitGrid.css";
@@ -13,17 +14,37 @@ export function HabitGrid(props: HabitGridProps) {
   const { habits, days, completions, onToggle } = props;
 
   const todayKey = toKey(new Date());
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const todayRef = useRef<HTMLTableCellElement>(null);
+
+  useEffect(
+    function () {
+      const wrapper = wrapperRef.current;
+      const todayCell = todayRef.current;
+
+      if (wrapper && todayCell && wrapper.scrollWidth > wrapper.clientWidth) {
+        wrapper.scrollLeft =
+          todayCell.offsetLeft - wrapper.clientWidth / 2 + todayCell.offsetWidth / 2;
+      }
+    },
+    [days]
+  );
 
   return (
-    <div className="grid-wrapper">
+    <div className="grid-wrapper" ref={wrapperRef}>
       <table className="habit-table">
         <thead>
           <tr>
             <th className="habit-name">Habit</th>
             {days.map(function (day) {
-              const cls = day === todayKey ? "day-head today" : "day-head";
+              const isToday = day === todayKey;
+              const cls = isToday ? "day-head today" : "day-head";
               return (
-                <th key={day} className={cls}>
+                <th
+                  key={day}
+                  className={cls}
+                  ref={isToday ? todayRef : undefined}
+                >
                   {day.slice(8)}
                 </th>
               );
