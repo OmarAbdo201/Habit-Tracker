@@ -1,0 +1,74 @@
+:root {
+  --bg: #f5f6fa;
+  --card: rgba(255, 255, 255, 0.72);
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: rgba(229, 231, 235, 0.9);
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, 0.12);
+  --done: #16a34a;
+
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-hover: #f3f4f6;
+  --cell: rgba(255, 255, 255, 0.6);
+  --modal: #ffffff;
+  --row-hover: rgba(37, 99, 235, 0.05);
+  --grid-line: #e5e7eb;
+  --axis: #9ca3af;
+  --tooltip-bg: #ffffff;
+
+  --bg-1: #eef2ff;
+  --bg-2: #f5f3ff;
+  --bg-3: #ecfeff;
+  --blob-1: #93c5fd;
+  --blob-2: #c4b5fd;
+  --blob-3: #99f6e4;
+  --glow: rgba(37, 99, 235, 0.14);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --card: rgba(22, 28, 48, 0.72);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.1);
+  --primary: #60a5fa;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --done: #22c55e;
+
+  --surface: rgba(30, 38, 64, 0.85);
+  --surface-hover: #1f2937;
+  --cell: rgba(255, 255, 255, 0.05);
+  --modal: #151b30;
+  --row-hover: rgba(96, 165, 250, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.08);
+  --axis: #6b7280;
+  --tooltip-bg: #1f2937;
+
+  --bg-1: #0b1020;
+  --bg-2: #11172e;
+  --bg-3: #0c1a2b;
+  --blob-1: #1d4ed8;
+  --blob-2: #6d28d9;
+  --blob-3: #0f766e;
+  --glow: rgba(96, 165, 250, 0.16);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

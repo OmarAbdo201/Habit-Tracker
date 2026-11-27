@@ -1,0 +1,86 @@
+.grid-wrapper {
+  overflow-x: auto;
+}
+
+.habit-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.habit-table th,
+.habit-table td {
+  padding: 2px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.habit-table tbody tr {
+  transition: background 0.15s;
+}
+
+.habit-table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.habit-table .habit-name {
+  width: 130px;
+  padding: 4px 8px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-head {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.habit-table .today {
+  background: var(--primary-soft);
+}
+
+.cell-btn {
+  width: 80%;
+  max-width: 28px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--cell);
+  color: var(--muted);
+  font-size: 11px;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.cell-btn:hover {
+  transform: scale(1.18);
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.cell-btn:active {
+  transform: scale(0.9);
+}
+
+.cell-btn.done {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: transparent;
+  color: white;
+  font-weight: 700;
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

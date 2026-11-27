@@ -1,0 +1,85 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+  transition: background 0.3s;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: blob 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--blob-1);
+  top: -100px;
+  left: -80px;
+}
+
+.blob-2 {
+  width: 380px;
+  height: 380px;
+  background: var(--blob-2);
+  top: 30%;
+  right: -100px;
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--blob-3);
+  bottom: -140px;
+  left: 35%;
+  animation-delay: -12s;
+}
+
+@keyframes blob {
+  to {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+
+.bg-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    350px circle at var(--mx, 50%) var(--my, 30%),
+    var(--glow),
+    transparent 70%
+  );
+}
+
+.bg-icon {
+  position: absolute;
+  top: 0;
+  color: var(--primary);
+  opacity: 0.13;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(105vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-15vh) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-icon,
+  .bg-blob {
+    animation: none;
+  }
+}
